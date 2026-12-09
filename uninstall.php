@@ -32,6 +32,11 @@ if ( $notifybay_deep_uninstall ) {
 	// only needs to handle the case where Pro is deleted while Free stays.
 	delete_option( 'notifybay' );
 	delete_option( 'notifybay_version' );
+	delete_option( 'notifybay_db_version' );
+	delete_option( 'notifybay_cron_last_run' );
+	delete_option( 'notifybay_migration_expiry_fixed' );
+	delete_option( 'notifybay_wc_email_migrated' );
+	delete_option( 'notifybay_wizard_completed' );
 
 	// Delete transients (covers both notifybay_* and notifybaypro_* prefixes).
 	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_notifybay%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared

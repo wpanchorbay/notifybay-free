@@ -2,9 +2,9 @@
 Contributors: sankarsan, wpanchorbay, forhadkhan, arifac, shuvendushekhar
 Tags: woocommerce, waitlist, back-in-stock, stock-alert, inventory
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,10 @@ In the order they joined — oldest subscription first. When a product is restoc
 
 Capping notifications to the number of units actually restocked — the Fair-Play reservation-window engine — is part of NotifyBay Pro. The free plugin notifies every active subscriber on the waitlist when stock returns.
 
+= Does the MCP assistant connection need anything else? =
+
+The MCP connection (beta) needs WordPress's Abilities API and the MCP Adapter. WooCommerce 11.3 and newer no longer bundles the MCP Adapter, so on those versions please install and activate the MCP Adapter plugin as well. Without it, the MCP Connection screen shows the connection as unavailable; every other NotifyBay feature works as normal.
+
 == Screenshots ==
 
 1. Lead Management — every waitlist signup in one WordPress-native table, with search, status filters, bulk actions and one-click CSV export.
@@ -84,8 +88,14 @@ Service provider: WPAnchorBay — Terms of Service: https://wpanchorbay.com/term
 
 == Changelog ==
 
+= 1.0.5 =
+* Tested: compatibility with WordPress 7.2.
+* Note (Beta): on WooCommerce 11.3 and newer, the MCP assistant connection also needs the MCP Adapter plugin, because WooCommerce no longer bundles it. See the FAQ. No other feature is affected.
+* Fix: a deep uninstall ("delete all data on uninstall") now removes every NotifyBay option, not just the main settings row.
+* The WPAnchorBay administrators' banner continues through 20 December 2026.
+
 = 1.0.4 =
-* New: a dismissible Black Friday deals notice from WPAnchorBay for administrators, on the Plugins screen, NotifyBay's own admin pages and its WooCommerce settings tab, through 5 December 2026. Closing it hides it for good.
+* New: a dismissible Black Friday deals notice from WPAnchorBay for administrators, on the Plugins screen, NotifyBay's own admin pages and its WooCommerce settings tab, through 20 December 2026. Closing it hides it for good.
 
 = 1.0.3 =
 * New (Beta): NotifyBay can be connected to an AI assistant over MCP (Model Context Protocol). This is a beta feature and may change in future releases. It is off until you turn it on, under WooCommerce → Settings → Leads Settings → MCP Connection, where you also choose how much the assistant is allowed to do and copy the connection details.
@@ -129,11 +139,14 @@ Service provider: WPAnchorBay — Terms of Service: https://wpanchorbay.com/term
 
 == Upgrade Notice ==
 
+= 1.0.5 =
+Tested up to WordPress 7.2. The MCP assistant connection now needs the MCP Adapter plugin on WooCommerce 11.3+, and deep uninstall cleans up all NotifyBay options. No changes to waitlists or emails.
+
 = 1.0.4 =
-Adds a dismissible Black Friday notice for administrators on the Plugins and NotifyBay screens, through 5 December 2026. No changes to waitlists or emails.
+Adds a dismissible Black Friday notice for administrators on the Plugins and NotifyBay screens, through 20 December 2026. No changes to waitlists or emails.
 
 = 1.0.3 =
-Adds an optional AI assistant connection (MCP, beta), off by default and configured under WooCommerce → Settings → Leads Settings → MCP Connection. Repairs waitlist expiry: leads were given an expiry date even on stores that never enabled it, and were dropped when it passed — this release honours the setting, records dates in the store's own timezone, and runs a one-time repair of existing ones. If you updated and the assistant connection was refused with a permissions error, that permission is now granted automatically. Also removes two non-functional per-product settings fields and a non-functional "Target Price" field on the Leads screen, and fixes copy buttons that silently saved the settings form. Also fixes duplicate back-in-stock emails — a customer who had already been notified could be returned to the waitlist and emailed again at the next restock — and restores the full retry schedule for notifications that fail to send.
+Adds an optional AI assistant connection (MCP, beta), off by default. Fixes waitlist expiry so it only applies when enabled, records dates in the store timezone, repairs old leads, and improves retry and duplicate-email handling.
 
 = 1.0.1 =
 Fixes a blank Leads Settings screen under WooCommerce → Settings caused by missing template files in the 1.0.0 package.

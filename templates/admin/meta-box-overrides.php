@@ -39,7 +39,7 @@ do_action( 'notifybay_product_overrides_meta_box', $overrides );
 // action above renders the real, functional field in this same spot instead.
 if ( ! defined( 'NOTIFYBAY_PRO_VERSION' ) ) :
 	$notifybay_admin_config = include \NOTIFYBAY_PATH . 'config/admin.php';
-	$buy_pro_url            = $notifybay_admin_config['plugin_data']['buy_pro_url'] ?? '#';
+	$notifybay_buy_pro_url  = $notifybay_admin_config['plugin_data']['buy_pro_url'] ?? '#';
 	?>
 	<p data-notifybay-pro-preview="disable-wishlist" style="opacity:.6;cursor:not-allowed;">
 		<label>
@@ -50,7 +50,7 @@ if ( ! defined( 'NOTIFYBAY_PRO_VERSION' ) ) :
 			</span>
 		</label>
 		<br>
-		<a href="<?php echo esc_url( $buy_pro_url ); ?>" target="_blank" rel="noopener" style="font-size:11px;color:#f02a74;">
+		<a href="<?php echo esc_url( $notifybay_buy_pro_url ); ?>" target="_blank" rel="noopener" style="font-size:11px;color:#f02a74;">
 			<?php esc_html_e( 'Unlock with Pro', 'notifybay-waitlist-and-stock-alert-woo' ); ?>
 		</a>
 	</p>
