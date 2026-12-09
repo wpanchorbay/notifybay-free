@@ -37,6 +37,9 @@ if ( $notifybay_deep_uninstall ) {
 	delete_option( 'notifybay_migration_expiry_fixed' );
 	delete_option( 'notifybay_wc_email_migrated' );
 	delete_option( 'notifybay_wizard_completed' );
+	delete_option( 'woocommerce_notifybay_restock_settings' );
+	delete_option( 'woocommerce_notifybay_verification_settings' );
+	delete_option( 'wpab_activated_at_notifybay-waitlist-and-stock-alert-woo' );
 
 	// Delete transients (covers both notifybay_* and notifybaypro_* prefixes).
 	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_notifybay%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared

@@ -43,19 +43,8 @@ define( 'WPAB_BANNER_STARTS', 1794470400 );
 // End: 20 Dec 2026, 23:59:59 UTC (21 Dec 2026, 5:59:59 AM Bangladesh, 20 Dec 2026, 6:59:59 PM EST). The banner is not printed after this, and hides itself on a cached page.
 define( 'WPAB_BANNER_ENDS', 1797811199 );
 
-// A closed banner comes back at each of these times (Unix time, UTC).
-define(
-	'WPAB_BANNER_RESHOW',
-	array(
-		1795064400, // Thu 19 Nov 2026, 05:00 UTC (11:00 AM Bangladesh, 12:00 AM EST). One week in.
-		1795496400, // Tue 24 Nov 2026, 05:00 UTC (11:00 AM Bangladesh, 12:00 AM EST). Thanksgiving week.
-		1795712400, // Thu 26 Nov 2026, 17:00 UTC (11:00 PM Bangladesh, 12:00 PM EST). 12 hours before Black Friday.
-		1795971600, // Sun 29 Nov 2026, 17:00 UTC (11:00 PM Bangladesh, 12:00 PM EST). 12 hours before Cyber Monday.
-		1796619600, // Mon 7 Dec 2026, 05:00 UTC (11:00 AM Bangladesh, 12:00 AM EST).
-		1797224400, // Mon 14 Dec 2026, 05:00 UTC (11:00 AM Bangladesh, 12:00 AM EST).
-		1797570000, // Fri 18 Dec 2026, 05:00 UTC (11:00 AM Bangladesh, 12:00 AM EST). The last three days.
-	)
-);
+// A closed banner comes back at each of these times (Unix time, UTC). Empty: a closed banner stays closed.
+define( 'WPAB_BANNER_RESHOW', array() );
 
 // The chosen banner design.
 define( 'WPAB_BANNER_FILE', __DIR__ . '/wpab-banner.html' );

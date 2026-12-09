@@ -92,7 +92,7 @@ Service provider: WPAnchorBay — Terms of Service: https://wpanchorbay.com/term
 * Tested: compatibility with WordPress 7.2.
 * Note (Beta): on WooCommerce 11.3 and newer, the MCP assistant connection also needs the MCP Adapter plugin, because WooCommerce no longer bundles it. See the FAQ. No other feature is affected.
 * Fix: a deep uninstall ("delete all data on uninstall") now removes every NotifyBay option, not just the main settings row.
-* The WPAnchorBay administrators' banner continues through 20 December 2026.
+* Change: the WPAnchorBay administrators' deals notice now stays closed once you dismiss it, and is shown through 20 December 2026 at most.
 
 = 1.0.4 =
 * New: a dismissible Black Friday deals notice from WPAnchorBay for administrators, on the Plugins screen, NotifyBay's own admin pages and its WooCommerce settings tab, through 20 December 2026. Closing it hides it for good.
